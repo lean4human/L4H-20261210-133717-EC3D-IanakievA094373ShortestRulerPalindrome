@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133717-EC3D-IanakievA094373ShortestRulerPalindrome",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F(m)$ be OEIS A007843, the least positive integer $h$ such that $2^m\\mid h!$. Define the successive starting indices of the maximal constant runs of $F$ by $S(0)=0$ and\n$$S(r+1)=\\min\\{m\\in\\mathbb N:S(r)<m,\\ F(m)\\ne F(S(r))\\}.$$\nFor $i\\ge 1$, let $B(i)=S(i)-S(i-1)$ be the length of the $i$th run.\n\nSet $P(1)=1$. For $i\\ge 2$, let $P(i)$ be the least length $L\\ge 2$ for which the consecutive block of $B$ starting at $i$ is palindromic. Thus $B(i+t)=B(i+L-1-t)$ for every $0\\le t<L$. Write $A$ for OEIS A094373, so $A(0)=1$ and $A(e+1)=2^e+1$ for every $e\\ge 0$.\n\nThe conjecture asserts that all the specified minima exist and that both of the following hold.\n\n1. The strictly increasing list of positions where $P$ takes a value for the first time is $A(0),A(1),A(2),\\ldots$. Explicitly, for every $i\\ge 1$, $P(j)\\ne P(i)$ for all $1\\le j<i$ if and only if $i=A(m)$ for some $m\\in\\mathbb N$.\n2. For every $m\\ge 2$, $P(A(m-1))=A(m)$.",
+          "title": "Ianakiev’s OEIS A094373 conjecture on shortest palindromes in the ruler sequence",
+          "value": "The conjecture links the lengths of constant runs of a factorial-divisibility sequence to the first appearances of shortest palindrome lengths and to the positions of successive terms of A094373."
+        },
+        "zh": {
+          "statement": "令 $F(m)$ 为 OEIS A007843，即使 $2^m\\mid h!$ 成立的最小正整数 $h$。令 $S(0)=0$，依次取 $F$ 的各个极大常值段的起始下标\n$$S(r+1)=\\min\\{m\\in\\mathbb N:S(r)<m,\\ F(m)\\ne F(S(r))\\}.$$\n对 $i\\ge 1$，令 $B(i)=S(i)-S(i-1)$ 为第 $i$ 个常值段的长度。\n\n规定 $P(1)=1$。对 $i\\ge 2$，令 $P(i)$ 为从 $B$ 的第 $i$ 项开始的连续回文段的最小长度 $L\\ge 2$，即对每个 $0\\le t<L$ 都有 $B(i+t)=B(i+L-1-t)$。用 $A$ 表示 OEIS A094373，即 $A(0)=1$，且对每个 $e\\ge 0$ 有 $A(e+1)=2^e+1$。\n\n猜想断言上述最小值均存在，并且以下两项均成立。\n\n1. 将 $P$ 的各个取值首次出现的位置按严格递增的次序排列，所得数列为 $A(0),A(1),A(2),\\ldots$。具体地，对每个 $i\\ge 1$，所有 $1\\le j<i$ 均满足 $P(j)\\ne P(i)$，当且仅当存在 $m\\in\\mathbb N$ 使 $i=A(m)$。\n2. 对每个 $m\\ge 2$，都有 $P(A(m-1))=A(m)$。",
+          "title": "Ianakiev 关于标尺序列最短回文的 OEIS A094373 猜想",
+          "value": "该猜想把阶乘整除数列的常值段长度，与最短回文长度的首次出现位置及 A094373 相邻两项给出的下标和值联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan N. Ianakiev"
+        ],
+        "locator": "OEIS A094373, COMMENTS, Ivan N. Ianakiev’s comment of August 20, 2019, beginning “Take A007843 and count the repeated values”, clauses (1) and (2). OFFSET and Frank M. Jackson’s January 29, 2012 comment give the indexing and formula for A094373.",
+        "path": "README.md",
+        "prior_credit": "Ivan N. Ianakiev posed both clauses in his August 20, 2019 OEIS comment. The TrureTuring team proved the construction and both clauses in the cited fixed Lean declaration.",
+        "revision": "e05ec69fedc98726d63e0cc6f7edc28ee663676d",
+        "sha256": "d7bc9c7b2ea3753e057d17e1a4c10ae2ed35dbfd32c36044dbb340b83441c563"
+      },
+      "state": "preparing",
+      "target_digest": "f33ebe906d8fc41e1117b37d8df67f290b85cc643a8a85b2394fe51269dda8f1"
+    }
+  }
 }
