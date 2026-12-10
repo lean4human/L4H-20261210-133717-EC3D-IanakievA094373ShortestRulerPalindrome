@@ -24,6 +24,30 @@
           "value": "该猜想把阶乘整除数列的常值段长度，与最短回文长度的首次出现位置及 A094373 相邻两项给出的下标和值联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive factorial argument forces F(0)=1, with S(0)=0. Every run boundary increases. P(1)=1 and later minima only use lengths ≥ 2. A(0)=1, A(1)=2 and the second clause starts at m=2, giving P(2)=3.",
+        "correspondence": {
+          "conclusion": "The existential functions give the construction and all minima. StrictMono A and the equivalence characterize the full ordered set of first occurrences. The final conjunct gives P(A(m−1))=A(m) for every m ≥ 2.",
+          "correspondence": "The eight anchored excerpts trace the construction, reflection predicate, A definition and both final clauses to literal fragments of the frozen Target.lean. The existential quantifier binds the same F, S and P throughout. Unfolding the three helpers and the upstream claim makes the witness-based solution match this proposition.",
+          "definitions": "The frozen manuscript spells out the least positive factorial argument F, the least later change S, the difference B, the reflected contiguous-block predicate, the shortest length P and the zero-indexed A. These agree with the archived reading and the exact Lean helper bodies and IsLeast sets.",
+          "hypotheses": "All sequence arguments and lengths are naturals. F and S use zero-based indices, A starts at zero, and B and P are used at positive indices. The factorial argument is positive and the palindrome minimum is taken for i ≥ 2 and L ≥ 2, with P(1)=1 separately.",
+          "reviewer": "site-review-AVk4AA47asKL1Bz7HmBuiRuA2FBnUG406AalSADfdrU",
+          "scope": "Both individually identifiable clauses from the same Ianakiev comment are included in the combined target. The fixed source gives no other conjectural question in that entry. The archival proof is credited for exactly this two-clause event and its literal construction.",
+          "source_statement": "OEIS A094373 COMMENTS, line 214 of the fixed source.html, Ianakiev’s August 20, 2019 comment, gives the repeated-value counts, the shortest contiguous palindromes with initial value one, and the two conjectural clauses. OFFSET line 184 and Jackson’s line 210 give the formula and index convention."
+        },
+        "dependencies": "The first two conjuncts determine the factorial run start sequence, runLength derives its positive-indexed counts, and isPalindrome refers to those counts at reflected consecutive offsets. P uses that predicate. The last two claims use the same P and fixed A. All definitions live in the frozen target and use Mathlib natural arithmetic.",
+        "domains": "Natural-number domains are explicit both in the decoded bilingual assumptions and in Target.lean. The first-occurrence test ranges over 1 ≤ j < i, not index zero, and the later length minimization ranges over natural L ≥ 2.",
+        "evidence": {
+          "audit_sha256": "73f5f986f575c139c9744fc63ac7548b133a80be2523618addb66d1f941500aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a31bb1ae023648324a168895432d986e0e24eec2196e37a82c0e27ff9dbf3629"
+        },
+        "nonvacuity": "Every IsLeast assertion requires the selected natural number to be an element of the specified set and ≤ any other such element. Existential F, S and P must satisfy all such requirements simultaneously, securing the global existence and actual construction of the sequences.",
+        "preparer": "site-publication-e05ec69fedc98726d63e0cc6f7edc28ee663676d",
+        "reviewer": "site-review-AVk4AA47asKL1Bz7HmBuiRuA2FBnUG406AalSADfdrU",
+        "source_sha256": "d7bc9c7b2ea3753e057d17e1a4c10ae2ed35dbfd32c36044dbb340b83441c563",
+        "target_digest": "f33ebe906d8fc41e1117b37d8df67f290b85cc643a8a85b2394fe51269dda8f1"
+      },
       "source": {
         "authors": [
           "Ivan N. Ianakiev"
@@ -34,7 +58,7 @@
         "revision": "e05ec69fedc98726d63e0cc6f7edc28ee663676d",
         "sha256": "d7bc9c7b2ea3753e057d17e1a4c10ae2ed35dbfd32c36044dbb340b83441c563"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f33ebe906d8fc41e1117b37d8df67f290b85cc643a8a85b2394fe51269dda8f1"
     }
   }
