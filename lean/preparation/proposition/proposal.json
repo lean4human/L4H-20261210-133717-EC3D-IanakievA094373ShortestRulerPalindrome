@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F(m)$ be OEIS A007843, the least positive integer $h$ such that $2^m\\mid h!$.",
+      "id": "factorial-minimum",
+      "lean_fragment": "∀ m : ℕ, IsLeast {h : ℕ | 1 ≤ h ∧ 2 ^ m ∣ h.factorial} (F m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the successive starting indices of the maximal constant runs of $F$ by $S(0)=0$ and\n$$S(r+1)=\\min\\{m\\in\\mathbb N:S(r)<m,\\ F(m)\\ne F(S(r))\\}.$$",
+      "id": "run-starts",
+      "lean_fragment": "S 0 = 0 ∧\n    (∀ r : ℕ, IsLeast {m : ℕ | S r < m ∧ F m ≠ F (S r)} (S (r + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $i\\ge 1$, let $B(i)=S(i)-S(i-1)$ be the length of the $i$th run.",
+      "id": "run-length",
+      "lean_fragment": "def IanakievA094373.runLength (S : ℕ → ℕ) (i : ℕ) : ℕ :=\n  S i - S (i - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus $B(i+t)=B(i+L-1-t)$ for every $0\\le t<L$.",
+      "id": "palindrome-symmetry",
+      "lean_fragment": "def IanakievA094373.isPalindrome (S : ℕ → ℕ) (i L : ℕ) : Prop :=\n  ∀ t : ℕ, t < L →\n    IanakievA094373.runLength S (i + t) = IanakievA094373.runLength S (i + L - 1 - t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $P(1)=1$. For $i\\ge 2$, let $P(i)$ be the least length $L\\ge 2$ for which the consecutive block of $B$ starting at $i$ is palindromic.",
+      "id": "shortest-palindrome",
+      "lean_fragment": "P 1 = 1 ∧\n    (∀ i : ℕ, 2 ≤ i → IsLeast {L : ℕ | 2 ≤ L ∧ IanakievA094373.isPalindrome S i L} (P i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $A$ for OEIS A094373, so $A(0)=1$ and $A(e+1)=2^e+1$ for every $e\\ge 0$.",
+      "id": "a094373-definition",
+      "lean_fragment": "def IanakievA094373.a : ℕ → ℕ\n  | 0 => 1\n  | e + 1 => 2 ^ e + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. The strictly increasing list of positions where $P$ takes a value for the first time is $A(0),A(1),A(2),\\ldots$. Explicitly, for every $i\\ge 1$, $P(j)\\ne P(i)$ for all $1\\le j<i$ if and only if $i=A(m)$ for some $m\\in\\mathbb N$.",
+      "id": "first-occurrence",
+      "lean_fragment": "StrictMono A ∧\n    (∀ i : ℕ, 1 ≤ i →\n      ((∀ j : ℕ, 1 ≤ j → j < i → P j ≠ P i) ↔ ∃ m : ℕ, i = A m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every $m\\ge 2$, $P(A(m-1))=A(m)$.",
+      "id": "position-identity",
+      "lean_fragment": "∀ m : ℕ, 2 ≤ m → P (A (m - 1)) = A m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e05ec69fedc98726d63e0cc6f7edc28ee663676d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition gives all the factorial, run-boundary and shortest-length minima as actual IsLeast conditions and states both conjectural clauses for their full index ranges. The fixed TrureTuring theorem supplies witnesses for this proposition.",
+      "credit": "Ivan N. Ianakiev posed both clauses in the A094373 comment dated August 20, 2019. Frank M. Jackson supplied the zero-offset formula in his January 29, 2012 comment. The complete formal proof is credited to TrureTuring at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Ianakiev connects the counts of successive runs in the inverse factorial-divisibility sequence A007843 with the least lengths of contiguous palindromes in those counts. The resulting first-occurrence positions and the identities at A094373 positions are two linked assertions.",
+      "statement": "Let $F(m)$ be OEIS A007843, the least positive integer $h$ such that $2^m\\mid h!$. Define the successive starting indices of the maximal constant runs of $F$ by $S(0)=0$ and\n$$S(r+1)=\\min\\{m\\in\\mathbb N:S(r)<m,\\ F(m)\\ne F(S(r))\\}.$$\nFor $i\\ge 1$, let $B(i)=S(i)-S(i-1)$ be the length of the $i$th run.\n\nSet $P(1)=1$. For $i\\ge 2$, let $P(i)$ be the least length $L\\ge 2$ for which the consecutive block of $B$ starting at $i$ is palindromic. Thus $B(i+t)=B(i+L-1-t)$ for every $0\\le t<L$. Write $A$ for OEIS A094373, so $A(0)=1$ and $A(e+1)=2^e+1$ for every $e\\ge 0$.\n\nThe conjecture asserts that all the specified minima exist and that both of the following hold.\n\n1. The strictly increasing list of positions where $P$ takes a value for the first time is $A(0),A(1),A(2),\\ldots$. Explicitly, for every $i\\ge 1$, $P(j)\\ne P(i)$ for all $1\\le j<i$ if and only if $i=A(m)$ for some $m\\in\\mathbb N$.\n2. For every $m\\ge 2$, $P(A(m-1))=A(m)$.",
+      "title": "Ianakiev’s OEIS A094373 conjecture on shortest palindromes in the ruler sequence"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题以 IsLeast 明确要求阶乘、常值段边界和回文长度的最小值全部存在，并保留两项猜想的完整量词范围。固定 TrureTuring 定理为该命题提供相应见证。",
+      "credit": "Ivan N. Ianakiev 于 2019 年 8 月 20 日在 OEIS A094373 的评论中提出两项猜想。Frank M. Jackson 于 2012 年 1 月 29 日的评论给出零下标公式。完整形式化解答归功于 TrureTuring 的固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "Ianakiev 将阶乘整除数列 A007843 的各极大常值段长度与从各正下标开始的最短连续回文段联系起来，提出首次出现位置和相邻 A094373 项所给位置与数值的两项猜想。",
+      "statement": "令 $F(m)$ 为 OEIS A007843，即使 $2^m\\mid h!$ 成立的最小正整数 $h$。令 $S(0)=0$，依次取 $F$ 的各个极大常值段的起始下标\n$$S(r+1)=\\min\\{m\\in\\mathbb N:S(r)<m,\\ F(m)\\ne F(S(r))\\}.$$\n对 $i\\ge 1$，令 $B(i)=S(i)-S(i-1)$ 为第 $i$ 个常值段的长度。\n\n规定 $P(1)=1$。对 $i\\ge 2$，令 $P(i)$ 为从 $B$ 的第 $i$ 项开始的连续回文段的最小长度 $L\\ge 2$，即对每个 $0\\le t<L$ 都有 $B(i+t)=B(i+L-1-t)$。用 $A$ 表示 OEIS A094373，即 $A(0)=1$，且对每个 $e\\ge 0$ 有 $A(e+1)=2^e+1$。\n\n猜想断言上述最小值均存在，并且以下两项均成立。\n\n1. 将 $P$ 的各个取值首次出现的位置按严格递增的次序排列，所得数列为 $A(0),A(1),A(2),\\ldots$。具体地，对每个 $i\\ge 1$，所有 $1\\le j<i$ 均满足 $P(j)\\ne P(i)$，当且仅当存在 $m\\in\\mathbb N$ 使 $i=A(m)$。\n2. 对每个 $m\\ge 2$，都有 $P(A(m-1))=A(m)$。",
+      "title": "Ianakiev 关于标尺序列最短回文的 OEIS A094373 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133717-EC3D-IanakievA094373ShortestRulerPalindrome",
+  "review_scope": {
+    "boundary_cases": "The positive factorial argument forces F(0)=1, with S(0)=0. Every run boundary increases. P(1)=1 and later minima only use lengths ≥ 2. A(0)=1, A(1)=2 and the second clause starts at m=2, giving P(2)=3.",
+    "correspondence": {
+      "conclusion": "The existential functions give the construction and all minima. StrictMono A and the equivalence characterize the full ordered set of first occurrences. The final conjunct gives P(A(m−1))=A(m) for every m ≥ 2.",
+      "correspondence": "The eight anchored excerpts trace the construction, reflection predicate, A definition and both final clauses to literal fragments of the frozen Target.lean. The existential quantifier binds the same F, S and P throughout. Unfolding the three helpers and the upstream claim makes the witness-based solution match this proposition.",
+      "definitions": "The frozen manuscript spells out the least positive factorial argument F, the least later change S, the difference B, the reflected contiguous-block predicate, the shortest length P and the zero-indexed A. These agree with the archived reading and the exact Lean helper bodies and IsLeast sets.",
+      "hypotheses": "All sequence arguments and lengths are naturals. F and S use zero-based indices, A starts at zero, and B and P are used at positive indices. The factorial argument is positive and the palindrome minimum is taken for i ≥ 2 and L ≥ 2, with P(1)=1 separately.",
+      "reviewer": "site-review-AVk4AA47asKL1Bz7HmBuiRuA2FBnUG406AalSADfdrU",
+      "scope": "Both individually identifiable clauses from the same Ianakiev comment are included in the combined target. The fixed source gives no other conjectural question in that entry. The archival proof is credited for exactly this two-clause event and its literal construction.",
+      "source_statement": "OEIS A094373 COMMENTS, line 214 of the fixed source.html, Ianakiev’s August 20, 2019 comment, gives the repeated-value counts, the shortest contiguous palindromes with initial value one, and the two conjectural clauses. OFFSET line 184 and Jackson’s line 210 give the formula and index convention."
+    },
+    "dependencies": "The first two conjuncts determine the factorial run start sequence, runLength derives its positive-indexed counts, and isPalindrome refers to those counts at reflected consecutive offsets. P uses that predicate. The last two claims use the same P and fixed A. All definitions live in the frozen target and use Mathlib natural arithmetic.",
+    "domains": "Natural-number domains are explicit both in the decoded bilingual assumptions and in Target.lean. The first-occurrence test ranges over 1 ≤ j < i, not index zero, and the later length minimization ranges over natural L ≥ 2.",
+    "nonvacuity": "Every IsLeast assertion requires the selected natural number to be an element of the specified set and ≤ any other such element. Existential F, S and P must satisfy all such requirements simultaneously, securing the global existence and actual construction of the sequences.",
+    "preparer": "site-publication-e05ec69fedc98726d63e0cc6f7edc28ee663676d",
+    "reviewer": "site-review-AVk4AA47asKL1Bz7HmBuiRuA2FBnUG406AalSADfdrU",
+    "source_sha256": "d7bc9c7b2ea3753e057d17e1a4c10ae2ed35dbfd32c36044dbb340b83441c563",
+    "target_digest": "f33ebe906d8fc41e1117b37d8df67f290b85cc643a8a85b2394fe51269dda8f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan N. Ianakiev"
+    ],
+    "locator": "OEIS A094373, COMMENTS, Ivan N. Ianakiev’s comment of August 20, 2019, beginning “Take A007843 and count the repeated values”, clauses (1) and (2). OFFSET and Frank M. Jackson’s January 29, 2012 comment give the indexing and formula for A094373.",
+    "path": "README.md",
+    "prior_credit": "Ivan N. Ianakiev posed both clauses in his August 20, 2019 OEIS comment. The TrureTuring team proved the construction and both clauses in the cited fixed Lean declaration.",
+    "revision": "e05ec69fedc98726d63e0cc6f7edc28ee663676d",
+    "sha256": "d7bc9c7b2ea3753e057d17e1a4c10ae2ed35dbfd32c36044dbb340b83441c563"
+  },
+  "source_digest": "d7bc9c7b2ea3753e057d17e1a4c10ae2ed35dbfd32c36044dbb340b83441c563",
+  "sources": {
+    "README.md": {
+      "sha256": "d7bc9c7b2ea3753e057d17e1a4c10ae2ed35dbfd32c36044dbb340b83441c563"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A094373, indexed from zero. -/\ndef IanakievA094373.a : ℕ → ℕ\n  | 0 => 1\n  | e + 1 => 2 ^ e + 1\n\n/-- The length of the i-th run, for run starts indexed from zero and i ≥ 1. -/\ndef IanakievA094373.runLength (S : ℕ → ℕ) (i : ℕ) : ℕ :=\n  S i - S (i - 1)\n\n/-- The consecutive block of length L starting at i reads the same in both directions. -/\ndef IanakievA094373.isPalindrome (S : ℕ → ℕ) (i L : ℕ) : Prop :=\n  ∀ t : ℕ, t < L →\n    IanakievA094373.runLength S (i + t) = IanakievA094373.runLength S (i + L - 1 - t)\n\n/-- The factorial run and palindrome minima exist, and both OEIS clauses hold. -/\ndef wishpool_target_prop : Prop :=\n  let A := IanakievA094373.a\n  ∃ F S P : ℕ → ℕ,\n    (∀ m : ℕ, IsLeast {h : ℕ | 1 ≤ h ∧ 2 ^ m ∣ h.factorial} (F m)) ∧\n    S 0 = 0 ∧\n    (∀ r : ℕ, IsLeast {m : ℕ | S r < m ∧ F m ≠ F (S r)} (S (r + 1))) ∧\n    P 1 = 1 ∧\n    (∀ i : ℕ, 2 ≤ i → IsLeast {L : ℕ | 2 ≤ L ∧ IanakievA094373.isPalindrome S i L} (P i)) ∧\n    StrictMono A ∧\n    (∀ i : ℕ, 1 ≤ i →\n      ((∀ j : ℕ, 1 ≤ j → j < i → P j ≠ P i) ↔ ∃ m : ℕ, i = A m)) ∧\n    (∀ m : ℕ, 2 ≤ m → P (A (m - 1)) = A m)\n",
+    "state": "preparing",
+    "target_digest": "f33ebe906d8fc41e1117b37d8df67f290b85cc643a8a85b2394fe51269dda8f1"
+  },
+  "target_id": "proposition"
+}

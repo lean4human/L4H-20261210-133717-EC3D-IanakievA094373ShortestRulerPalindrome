@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m = 0 the condition is 1 ∣ h!, so the least permitted argument is 1. Allowing h = 0 would alter the first run.",
+      "clause": "factorial-minimum",
+      "conclusion": "F m belongs to that set and is at most every other member. The target requires an actual minimum for each m.",
+      "definitions": "The set consists exactly of the positive factorial arguments h for which the natural power of two divides h.factorial. IsLeast supplies membership and minimality.",
+      "dependencies": "This conjunct uses natural factorial, exponentiation and divisibility. Its chosen function F is used literally in the subsequent run-boundary recurrence.",
+      "hypotheses": "The only candidate restrictions are 1 ≤ h and the divisibility condition, matching the least positive integer in the A007843 convention recorded in the source archive.",
+      "nonvacuity": "F is existentially provided and IsLeast entails membership, so empty candidate sets cannot make the conjunct hold vacuously.",
+      "quantifiers": "The outer existential supplies a single function F on naturals, and this conjunct quantifies over every natural exponent m, including zero.",
+      "scope_and_credit": "Ianakiev invokes A007843 in the 2019 comment. Its least-positive factorial convention is recorded in the fixed archive and implemented in upstream F at lines 24–29 and claim line 359.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 0 the initial run includes index zero. Every step is strictly forward, so there are no zero-length runs or missing intermediate starts.",
+      "clause": "run-starts",
+      "conclusion": "The initial index is zero and the recurrence requires membership and earliest change at every step, preserving all runs and their order.",
+      "definitions": "The IsLeast set contains precisely indices strictly after S r where the F-value changes. Its least element is the start of the next maximal contiguous constant run.",
+      "dependencies": "The recurrence refers to the same F fixed by the first conjunct. Leastness ensures that F is constant on all indices from S r through S (r+1)-1.",
+      "hypotheses": "S r < m excludes the current start and all earlier indices. F m ≠ F (S r) requires a genuine change in the sequence value.",
+      "nonvacuity": "For every r the IsLeast conclusion produces a changed-value index. An absent future change would violate the conjunct, which ensures the construction is total.",
+      "quantifiers": "One existentially supplied S starts at zero. Every natural run index r has its own next start S (r + 1), with the minimum taken over natural m.",
+      "scope_and_credit": "This is the exact run-counting construction behind line 214 of A094373 and the explicit recurrence in the archived reading. Upstream S and nextBoundary use the same minimum at lines 56–72 and claim line 361.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first run length is S(1)−S(0). The formula has no required source interpretation at index zero, and all operative palindrome indices are positive.",
+      "clause": "run-length",
+      "conclusion": "The expression computes the count of every maximal run, including a singleton. These are the entries of the second sequence in the source.",
+      "definitions": "The run consists of the indices from S(i−1) up to and excluding S(i), so its number of terms equals their natural difference.",
+      "dependencies": "The preceding two construction conjuncts determine F and S. The helper runLength is used directly by isPalindrome, preserving the actual factorial-run input.",
+      "hypotheses": "The definition is used at i ≥ 1 and S is strictly increasing by the run-start membership condition. Natural subtraction therefore agrees with the ordinary nonnegative difference.",
+      "nonvacuity": "S(i−1) < S(i) follows directly from the previous minimum membership, so each recorded length is positive and represents an existing run.",
+      "quantifiers": "B is the function computed from S at each positive i. The palindrome predicates use only such indices under their stated bounds.",
+      "scope_and_credit": "The phrase “count the repeated values” and the displayed second-sequence prefix at source line 214 specify these run counts, including singleton counts. Upstream B has the identical body at line 127.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For t = 0 the equality compares the endpoints. For t = L−1 it compares the same endpoints in reverse. Odd lengths also permit the central offset.",
+      "clause": "palindrome-symmetry",
+      "conclusion": "The universally quantified equality is exactly the condition that the entire contiguous block reads identically forward and backward.",
+      "definitions": "The consecutive block begins at i and ends at i+L−1. Its offset t is reflected to L−1−t, which gives exactly the two runLength arguments.",
+      "dependencies": "Both reflected entries are computed from the same S via runLength. The minimum over L in the next conjunct depends on this literal predicate.",
+      "hypotheses": "The bound t < L ensures the reflected offset is nonnegative. The enclosing positive indices and L ≥ 2 make both entries valid source indices.",
+      "nonvacuity": "The predicate is used through IsLeast on lengths at least two, so an empty or length-one block cannot satisfy the requested minimum by vacuity.",
+      "quantifiers": "For every natural offset t smaller than L, the predicate compares the two reflected entries. The outer shortest-length conjunct uses i ≥ 2 and L ≥ 2.",
+      "scope_and_credit": "The source line 214 asks for a palindromic subsequence of consecutive terms. The archive spells out this reflection equality, and upstream Pal at line 138 unfolds to the same predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is stipulated even though the permitted later lengths are greater than one. Index zero of P is unused by the source conclusions.",
+      "clause": "shortest-palindrome",
+      "conclusion": "At each later index P i is an admissible length no greater than any other admissible length. The existential P and these conditions encode existence for all positions.",
+      "definitions": "The length set comprises every L at least two whose contiguous run-length block is palindromic by the previous helper. IsLeast requires an admissible shortest length.",
+      "dependencies": "The minimum uses isPalindrome on the run lengths of the same S. The subsequent two clauses use this same P, with no unconstrained replacement sequence.",
+      "hypotheses": "Only i ≥ 2 enters the minimization, and every candidate length L must be at least two. P(1) = 1 is a separate stipulated initial value.",
+      "nonvacuity": "IsLeast includes membership, so a missing palindrome at any i ≥ 2 would make this conjunct false. The formula excludes the trivial one-term palindrome.",
+      "quantifiers": "The single function P has a stipulated value at position one and a universally specified minimum at every natural i ≥ 2.",
+      "scope_and_credit": "Line 214 stipulates a(1) = 1 and the shortest palindromic consecutive subsequence of length greater than one. Upstream P at lines 261–264 and claim lines 362–363 use precisely these two requirements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base and successor cases cover all natural indices. Both A(0)=1 and A(1)=2 are retained so the first two source positions remain distinct.",
+      "clause": "a094373-definition",
+      "conclusion": "The equations yield the source sequence 1, 2, 3, 5, 9, 17 and so on at the corresponding zero-based indices.",
+      "definitions": "The recursive equations define the source sequence A094373 with its displayed zero offset. The successor formula is the Jackson formula with the substitution n=e+1.",
+      "dependencies": "The let-bound A in wishpool_target_prop refers to this exact helper, which appears in strict monotonicity, the first-occurrence range and the position identity.",
+      "hypotheses": "The exponent e is natural, matching the formula for n > 0. At n = 0 the value is specified separately as 1.",
+      "nonvacuity": "A is defined directly by total natural-number equations. Every A-index used by the other two clauses has an actual value.",
+      "quantifiers": "A is a fixed function on all natural indices, specified by its zero case and its successor case for every natural e.",
+      "scope_and_credit": "A094373 OFFSET at line 184 and Frank M. Jackson’s comment at line 210 give the zero offset and formula. Upstream A at lines 282–285 uses the identical equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For i=1 the earlier-positive-index condition is vacuous, as it should be for a first position, and A(0)=1 supplies the required range member.",
+      "clause": "first-occurrence",
+      "conclusion": "The biconditional gives both inclusion directions between the first occurrences and the range of A. Strict monotonicity orders the entire list without duplicates.",
+      "definitions": "The predicate ∀ j, 1 ≤ j → j < i → P j ≠ P i exactly expresses a value appearing for the first time. StrictMono A records the ordering of the list.",
+      "dependencies": "This relies on the literal construction of P and the fixed zero-indexed A. The inner j bound also ensures P(0), which has no source meaning, cannot influence first appearances.",
+      "hypotheses": "Only positive sequence positions j and i are used for P. A ranges over all indices starting at zero, as specified by A094373.",
+      "nonvacuity": "The same existential P is already constrained by actual minima at all later positions. Each A-value is positive and the first-occurrence equivalence applies to every such position.",
+      "quantifiers": "For every positive natural i, first occurrence is equivalent to existence of some natural m with i=A m. The inner universal j ranges over every earlier positive index.",
+      "scope_and_credit": "This is clause (1) of Ianakiev’s August 20, 2019 comment at line 214, including the complete list in both directions. Upstream First at line 288 and claim lines 364–365 match it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first allowed m is 2, giving P(2)=3, which agrees with the source prefix. Natural subtraction m−1 is exact under the lower bound.",
+      "clause": "position-identity",
+      "conclusion": "The value of P at position A(m−1) equals the next A-term A(m), giving the full identity requested in the second source clause.",
+      "definitions": "Both A occurrences refer to the zero-offset sequence A094373. P denotes the third sequence of shortest lengths, whose positive positions are specified in the construction.",
+      "dependencies": "This conjunct uses the same A and P as the preceding first-occurrence claim and all construction conjuncts. It is simultaneously required alongside the first-occurrence equivalence.",
+      "hypotheses": "The source bound n>1 is precisely 2 ≤ m for natural indices. A(m−1) is a valid positive P-index and the exponent formula for A is already fixed.",
+      "nonvacuity": "There are infinitely many allowed m and A(m−1) is at least two for each. The equality constrains the already specified shortest-length function.",
+      "quantifiers": "The conclusion quantifies over every natural m at least two, and evaluates P at the position given by the preceding term of A094373.",
+      "scope_and_credit": "This is clause (2) of the 2019 comment at line 214. Jackson’s formula and the third-sequence prefix determine the interpretation of the two a symbols. Upstream claim line 366 has exactly this equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a31bb1ae023648324a168895432d986e0e24eec2196e37a82c0e27ff9dbf3629",
+  "repository": "lean4human/L4H-20261210-133717-EC3D-IanakievA094373ShortestRulerPalindrome",
+  "reviewer_operation": "site-review-AVk4AA47asKL1Bz7HmBuiRuA2FBnUG406AalSADfdrU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the full frozen OEIS A094373 entry, including the offset, complete comments, formulas and cross-references, and compared the August 20, 2019 comment at line 214 with the frozen manuscript and target. Its two independently identifiable assertions share the literal A007843 run and shortest-palindrome construction. The target includes each minimum with its existence and leastness, the reflected consecutive positions, the stipulated first value, the zero-indexed formula of Jackson at line 210, the full strictly increasing first-occurrence list as a biconditional and the second identity for all m ≥ 2. The displayed third-sequence prefix agrees with P(2)=3 and the given indexing. Both clauses and their definitions are covered by the eight anchored audit rows. The source contains no additional conjectural subquestion in this entry. The supplied fixed archive and theorem record support the same complete scope and distinguish source credit from later formal proof credit.",
+  "source_digest": "d7bc9c7b2ea3753e057d17e1a4c10ae2ed35dbfd32c36044dbb340b83441c563",
+  "target_id": "proposition"
+}
